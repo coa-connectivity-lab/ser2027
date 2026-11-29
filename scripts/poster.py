@@ -559,11 +559,12 @@ fig.text(T.x, T.y, "3", fontproperties=DISPLAY, fontsize=HEAD + 40, color=CORAL,
 T3 = Column(fig, T.x + width_pt("3", DISPLAY, HEAD + 40) / PT_W + 0.008, T.w - 0.03, T.y - 10 / PT_H)
 T3.head("The beaver: from screen to model", size=40)
 T.y = min(T3.y, T.y - (HEAD + 40) / PT_H)
-T.para(f"Back by itself. The first wild beaver in Portugal in about 500 years was filmed in May 2025 near the mouth "
-       f"of the Tormes (Rewilding Portugal, 2025). GBIF holds {F3['n_records']} records since {F3['first_year']}, in "
-       f"{F3['n_cells']} cells of 5 km, {F3['km_outside_study']:.0f} km beyond the study area, on the Douro canyons axis. "
-       "Rewilding Portugal is restoring three Douro Internacional streams for its return (EOCA vote, 2026); no "
-       "beavers are released.", size=17, spacing=1.28)
+T.para("Beavers disappeared from Portugal around the end of the 15th century. In May 2025 one came back by itself "
+       "from Spain: a young beaver filmed in the Douro International Natural Park, near the mouth of the Tormes "
+       f"(Rewilding Portugal, 2025). GBIF now holds {F3['n_records']} beaver records from {F3['first_year']} on, all "
+       f"within {F3['rec_spread_km']:.0f} km of that spot, {F3['km_outside_study']:.0f} km beyond the study area. "
+       "Rewilding Portugal is preparing three streams there so more can arrive on their own (EOCA vote, 2026).",
+       size=17, spacing=1.28)
 T.items([
     ("A reach model, after BRAT", f"(Macfarlane et al., 2017), on {F3['reaches']:,} HydroRIVERS reaches "
                                   f"({F3['km_total']:,.0f} km), across the border: woody cover within 30 and 100 m "
