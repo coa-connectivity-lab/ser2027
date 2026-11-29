@@ -15,7 +15,6 @@ poster/AnguloLopez_2026_SER2027_poster_v0.2_150dpi.png   high-resolution PNG (pr
 poster/AnguloLopez_2026_SER2027_poster_v0.2_web.png      web PNG, 2000 px wide (sharing)
 scripts/poster.py     draws the poster; every figure on it is computed from the data
 abstract.md           draft SER abstract
-PLAN-v0.2.md          the plan for this version
 notes-vr.md           review of v0.1 (PR #2)
 codemeta.json         machine-readable metadata (CodeMeta 3.0)
 CITATION.cff          citation metadata
