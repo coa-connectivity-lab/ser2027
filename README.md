@@ -1,4 +1,6 @@
-# SER 2027 poster: rabbits and wildcats in the Greater Côa Valley
+# SER 2027 poster: Who comes back to the Côa?
+
+*Rabbits, wildcats and beavers: an open connectivity screen for rewilding in northern Portugal*
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23638437.svg)](https://doi.org/10.5281/zenodo.23638437)
 
@@ -29,7 +31,7 @@ The poster tests three hypotheses from the synthesis preprint (Angulo Lopez, 202
 
 (ii) **Where to restore rabbits.** Rabbit mosaic (at least 20% grassland or cropland and 20% tree cover or shrubland within about 500 m, under 5% built, not burned since 2023, 200 m or more from a road) covers 4,410 km². Only 1,045 km² of it lies in the top third of the wildcat's corridors, in ten priority survey blocks, and 87% of that is on hunting land, so a rabbit baseline needs the hunters.
 
-(iii) **The beaver: from screen to model (v0.3).** The first wild beaver in Portugal in about 500 years was filmed in May 2025 near the mouth of the Tormes (Rewilding Portugal), and GBIF holds 12 records since 2023, 27 km beyond the study area. `scripts/beaver_reaches.py` scores 1,337 HydroRIVERS reaches (5,945 km, across the border) after the Beaver Restoration Assessment Tool (Macfarlane et al., 2017): woody cover within 30 and 100 m (ESA WorldCover) sets dam capacity, slope (Copernicus DEM) and stream power cap it. 2,667 km could hold occasional dams or more. The Douro is a chain of hydropower reservoirs (168 of its 228 km on the map lie behind a dam, from OpenStreetMap), and only 42 km of dam-capable stream can be reached from the records without crossing a dam. 430 km have trees enough for dams but little water: candidates for dam analogues. Hypotheses B1-B3. The thresholds marked provisional in the script are the author's, pending Iberian studies. It is a screen, not a choice of sites.
+(iii) **The beaver: from screen to model (v0.3).** Beavers disappeared from Portugal around the end of the 15th century. In May 2025 one came back by itself from Spain: a young beaver filmed in the Douro International Natural Park, near the mouth of the Tormes (Rewilding Portugal). GBIF now holds 12 beaver records from 2023 on, all within 8 km of that spot and 27 km beyond the study area. `scripts/beaver_reaches.py` scores 1,337 HydroRIVERS reaches (5,945 km, across the border) after the Beaver Restoration Assessment Tool (Macfarlane et al., 2017): woody cover within 30 and 100 m (ESA WorldCover) sets dam capacity, slope (Copernicus DEM) and stream power cap it. 2,667 km could hold occasional dams or more. The Douro is a chain of hydropower reservoirs (168 of its 228 km on the map lie behind a dam, from OpenStreetMap), and only 42 km of dam-capable stream can be reached from the records without crossing a dam. 430 km have trees enough for dams but little water: candidates for dam analogues. Hypotheses B1-B3. The thresholds marked provisional in the script are the author's, pending Iberian studies. It is a screen, not a choice of sites.
 
 Map 3 also carries the Natura 2000 context of v0.2, and an Iberian locator with the two transboundary axes. From v0.2: (a) The study area is a crossroads of two transboundary axes, the Sistema Central (Estrela, Malcata, Gata, Gredos) and the Douro canyons (Côa, Douro Internacional, Arribes del Duero), drawn as proposed axes, not modelled, because the model stops at the border (26% of the study area lies in Spain, 96% of it without modelled current). (b) Natura 2000 covers 26% of the modelled study area but only 12% of the wildcat's top corridors and 9% of the rabbit candidate area, so restoration on hunting land between sites is what joins the network (Habitats Directive, Art. 10). (c) Four of the five blocks with most corridor current lie within 4 km of Serra da Estrela or Malcata, at the western end of the Sistema Central. (d) The rabbit feeds the wildcat (Annex IV) and Annex I raptors, and it is the prey base of the Iberian lynx, reintroduced in Portugal's Guadiana valley since 2015. (e) National restoration plans under the Nature Restoration Regulation (EU) 2024/1991 are a place for these cross-border links.
 
@@ -62,7 +64,7 @@ The full source list is in the poster footer.
 
 ## Cite
 
-Angulo Lopez, L. (2026). *Rabbits and wildcats in the Greater Côa Valley: an open connectivity screen for trophic rewilding in northern Portugal* (Version v0.2) [Poster]. 12th SER World Conference on Ecological Restoration, Lisbon. Zenodo. <https://doi.org/10.5281/zenodo.24013744>
+Version 0.2 (title then: *Rabbits and wildcats in the Greater Côa Valley*): Angulo Lopez, L. (2026). *Rabbits and wildcats in the Greater Côa Valley: an open connectivity screen for trophic rewilding in northern Portugal* (Version v0.2) [Poster]. 12th SER World Conference on Ecological Restoration, Lisbon. Zenodo. <https://doi.org/10.5281/zenodo.24013744>
 
 The badge at the top is the concept DOI, <https://doi.org/10.5281/zenodo.23638437>: it always resolves to the latest version. Version 0.1 is <https://doi.org/10.5281/zenodo.23638438>.
 

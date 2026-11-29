@@ -1,10 +1,10 @@
 """Beaver reach screen for the SER 2027 poster, v0.3.
 
 How the open data behind the poster could feed a model for the European beaver
-(Castor fiber), which returned to Portugal by natural dispersal from Spain: the
-first record in about 500 years was filmed in May 2025 in the Douro
-International Natural Park, near the mouth of the River Tormes (Rewilding
-Portugal, 2025, 2026).
+(Castor fiber). Beavers disappeared from Portugal around the end of the 15th
+century. In May 2025 a young beaver from the Spanish population was filmed in
+the Douro International Natural Park, near the mouth of the River Tormes: it
+came back by itself (Rewilding Portugal, 2025, 2026).
 
 The unit is the stream reach (HydroRIVERS v1.0), not the 100 m grid of the v6
 bundle, because beavers live along water, disperse along it, and dams and dam

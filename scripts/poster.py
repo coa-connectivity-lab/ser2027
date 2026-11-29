@@ -1,4 +1,4 @@
-"""SER 2027 poster, v0.3: rabbits and wildcats in the Greater Côa Valley, and the beaver.
+"""SER 2027 poster, v0.3: Who comes back to the Côa? Rabbits, wildcats and beavers.
 
 One A0 portrait poster for the 12th SER World Conference on Ecological
 Restoration (Lisbon, 2027), theme "Lands in Motion". Version 0.2 narrows v0.1
@@ -236,10 +236,10 @@ hdr.set_yticks([])
 for side in hdr.spines.values():
     side.set_visible(False)
 rc.band(fig, HEAD_Y - 0.006, 0.006, [CORAL, PURPLE, BLUE, SUN])
-TITLE = "Rabbits and wildcats in the Greater Côa Valley".upper()
+TITLE = "Who comes back to the Côa?".upper()
 t_size = fit_size(TITLE, DISPLAY, 150, 0.94 * PT_W)
 fig.text(0.03, 0.987, TITLE, fontproperties=DISPLAY, fontsize=t_size, color=CREAM, va="top")
-fig.text(0.03, 0.944, "An open connectivity screen for trophic rewilding in northern Portugal",
+fig.text(0.03, 0.944, "Rabbits, wildcats and beavers: an open connectivity screen for rewilding in northern Portugal",
          fontproperties=BODY, fontsize=40, color=CREAM, va="top")
 fig.text(0.03, 0.930, "Linda Angulo Lopez  ·  Rewilding Portugal  ·  ORCID 0009-0009-5689-7148",
          fontproperties=BOLD, fontsize=30, color=SUN, va="top")
@@ -559,11 +559,12 @@ fig.text(T.x, T.y, "3", fontproperties=DISPLAY, fontsize=HEAD + 40, color=CORAL,
 T3 = Column(fig, T.x + width_pt("3", DISPLAY, HEAD + 40) / PT_W + 0.008, T.w - 0.03, T.y - 10 / PT_H)
 T3.head("The beaver: from screen to model", size=40)
 T.y = min(T3.y, T.y - (HEAD + 40) / PT_H)
-T.para(f"Back by itself. The first wild beaver in Portugal in about 500 years was filmed in May 2025 near the mouth "
-       f"of the Tormes (Rewilding Portugal, 2025). GBIF holds {F3['n_records']} records since {F3['first_year']}, in "
-       f"{F3['n_cells']} cells of 5 km, {F3['km_outside_study']:.0f} km beyond the study area, on the Douro canyons axis. "
-       "Rewilding Portugal is restoring three Douro Internacional streams for its return (EOCA vote, 2026); no "
-       "beavers are released.", size=17, spacing=1.28)
+T.para("Beavers disappeared from Portugal around the end of the 15th century. In May 2025 one came back by itself "
+       "from Spain: a young beaver filmed in the Douro International Natural Park, near the mouth of the Tormes "
+       f"(Rewilding Portugal, 2025). GBIF now holds {F3['n_records']} beaver records from {F3['first_year']} on, all "
+       f"within {F3['rec_spread_km']:.0f} km of that spot, {F3['km_outside_study']:.0f} km beyond the study area. "
+       "Rewilding Portugal is preparing three streams there so more can arrive on their own (EOCA vote, 2026).",
+       size=17, spacing=1.28)
 T.items([
     ("A reach model, after BRAT", f"(Macfarlane et al., 2017), on {F3['reaches']:,} HydroRIVERS reaches "
                                   f"({F3['km_total']:,.0f} km), across the border: woody cover within 30 and 100 m "

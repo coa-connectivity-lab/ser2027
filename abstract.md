@@ -7,7 +7,7 @@
 
 Submission window: 3 December 2026 to 29 January 2027 (ser2027.org). The word limit is not published yet; this draft is 315 words. Check it against the call when it opens.
 
-**Title**: Rabbits and wildcats in the Greater Côa Valley: an open connectivity screen for trophic rewilding in northern Portugal
+**Title**: Who comes back to the Côa? Rabbits, wildcats and beavers: an open connectivity screen for rewilding in northern Portugal
 
 **Format**: Poster. **Series**: Lands in Motion.
 
@@ -21,7 +21,7 @@ The European rabbit is the keystone prey of the Iberian Peninsula and Endangered
 
 ## Notes on this version
 
-- v0.3 (29 Nov): two sentences on the beaver reach screen (map 3, `scripts/beaver_reaches.py`). The draft is now 367 words: recount against the limit when the call opens on 3 Dec, and cut the beaver sentence first if it is over.
+- v0.3 (29 Nov): new title, "Who comes back to the Côa?", with the beaver in the subtitle. two sentences on the beaver reach screen (map 3, `scripts/beaver_reaches.py`). The draft is now 367 words: recount against the limit when the call opens on 3 Dec, and cut the beaver sentence first if it is over.
 
 - Narrowed from v0.1 to the rabbit and the wildcat, after the review in PR #2 (`notes-vr.md`); the drawings and the other species of v0.1 are out. New title without "free-flowing river" (6 Nov).
 - The rabbit's status follows the IUCN Red List assessment of 2019 (Villafuerte and Delibes-Mateos, e.T41291A45189779), which lists it as Endangered; the earlier listing (2008) was Near Threatened.
