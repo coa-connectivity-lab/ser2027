@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23638437.svg)](https://doi.org/10.5281/zenodo.23638437)
 
-A poster for the 12th SER World Conference on Ecological Restoration (Lisbon, 30 August to 3 September 2027), thematic series "Lands in Motion". Version 0.2 asks one question: can the European rabbit, the European wildcat's main prey, be restored inside the corridors the wildcat already uses in the Greater Côa Valley, Portugal?
+A poster for the 12th SER World Conference on Ecological Restoration (Lisbon, 30 August to 3 September 2027), thematic series "Lands in Motion". Version 0.2 asked one question: can the European rabbit, the European wildcat's main prey, be restored inside the corridors the wildcat already uses in the Greater Côa Valley, Portugal? Version 0.3 keeps that question and replaces map 3 with a stream-reach screen for the European beaver, to show how the same open data could feed a model for the beaver's return from Spain.
 
 ![Poster preview](poster/poster.png)
 
@@ -11,9 +11,10 @@ A poster for the 12th SER World Conference on Ecological Restoration (Lisbon, 30
 ```
 poster/poster.pdf     A0 portrait (841 x 1189 mm), fonts embedded, map rasters at 300 dpi
 poster/poster.png     preview, 100 dpi
-poster/AnguloLopez_2026_SER2027_poster_v0.2_150dpi.png   high-resolution PNG (print, zoom)
-poster/AnguloLopez_2026_SER2027_poster_v0.2_web.png      web PNG, 2000 px wide (sharing)
+poster/AnguloLopez_2026_SER2027_poster_v0.3_150dpi.png   high-resolution PNG (print, zoom)
+poster/AnguloLopez_2026_SER2027_poster_v0.3_web.png      web PNG, 2000 px wide (sharing)
 scripts/poster.py     draws the poster; every figure on it is computed from the data
+scripts/beaver_reaches.py   the beaver reach screen behind map 3 (v0.3)
 abstract.md           draft SER abstract
 notes-vr.md           review of v0.1 (PR #2)
 codemeta.json         machine-readable metadata (CodeMeta 3.0)
@@ -28,7 +29,9 @@ The poster tests three hypotheses from the synthesis preprint (Angulo Lopez, 202
 
 (ii) **Where to restore rabbits.** Rabbit mosaic (at least 20% grassland or cropland and 20% tree cover or shrubland within about 500 m, under 5% built, not burned since 2023, 200 m or more from a road) covers 4,410 km². Only 1,045 km² of it lies in the top third of the wildcat's corridors, in ten priority survey blocks, and 87% of that is on hunting land, so a rabbit baseline needs the hunters.
 
-(iii) **Why it matters for Iberian connectivity and rewilding.** A location map of Spain and Portugal with all Natura 2000 sites. (a) The study area is a crossroads of two transboundary axes, the Sistema Central (Estrela, Malcata, Gata, Gredos) and the Douro canyons (Côa, Douro Internacional, Arribes del Duero), drawn as proposed axes, not modelled, because the model stops at the border (26% of the study area lies in Spain, 96% of it without modelled current). (b) Natura 2000 covers 26% of the modelled study area but only 12% of the wildcat's top corridors and 9% of the rabbit candidate area, so restoration on hunting land between sites is what joins the network (Habitats Directive, Art. 10). (c) Four of the five blocks with most corridor current lie within 4 km of Serra da Estrela or Malcata, at the western end of the Sistema Central. (d) The rabbit feeds the wildcat (Annex IV) and Annex I raptors, and it is the prey base of the Iberian lynx, reintroduced in Portugal's Guadiana valley since 2015. (e) National restoration plans under the Nature Restoration Regulation (EU) 2024/1991 are a place for these cross-border links.
+(iii) **The beaver: from screen to model (v0.3).** The first wild beaver in Portugal in about 500 years was filmed in May 2025 near the mouth of the Tormes (Rewilding Portugal), and GBIF holds 12 records since 2023, 27 km beyond the study area. `scripts/beaver_reaches.py` scores 1,337 HydroRIVERS reaches (5,945 km, across the border) after the Beaver Restoration Assessment Tool (Macfarlane et al., 2017): woody cover within 30 and 100 m (ESA WorldCover) sets dam capacity, slope (Copernicus DEM) and stream power cap it. 2,667 km could hold occasional dams or more. The Douro is a chain of hydropower reservoirs (168 of its 228 km on the map lie behind a dam, from OpenStreetMap), and only 42 km of dam-capable stream can be reached from the records without crossing a dam. 430 km have trees enough for dams but little water: candidates for dam analogues. Hypotheses B1-B3. The thresholds marked provisional in the script are the author's, pending Iberian studies. It is a screen, not a choice of sites.
+
+Map 3 also carries the Natura 2000 context of v0.2, and an Iberian locator with the two transboundary axes. From v0.2: (a) The study area is a crossroads of two transboundary axes, the Sistema Central (Estrela, Malcata, Gata, Gredos) and the Douro canyons (Côa, Douro Internacional, Arribes del Duero), drawn as proposed axes, not modelled, because the model stops at the border (26% of the study area lies in Spain, 96% of it without modelled current). (b) Natura 2000 covers 26% of the modelled study area but only 12% of the wildcat's top corridors and 9% of the rabbit candidate area, so restoration on hunting land between sites is what joins the network (Habitats Directive, Art. 10). (c) Four of the five blocks with most corridor current lie within 4 km of Serra da Estrela or Malcata, at the western end of the Sistema Central. (d) The rabbit feeds the wildcat (Annex IV) and Annex I raptors, and it is the prey base of the Iberian lynx, reintroduced in Portugal's Guadiana valley since 2015. (e) National restoration plans under the Nature Restoration Regulation (EU) 2024/1991 are a place for these cross-border links.
 
 The wildcat is protected, not released: neutering of domestic cats near villages, and mesopredator monitoring before any rabbit release. These are screening maps, not release sites. Every block needs a field survey first.
 
@@ -45,13 +48,15 @@ To rebuild:
 conda run -n coa python scripts/poster.py
 ```
 
-It needs geopandas, rioxarray, rasterio, scipy, matplotlib and Pillow, plus GDAL for the first remote raster fetch. The fonts, Bebas Neue and Exo 2 (both SIL OFL), download on first run.
+It needs geopandas, rioxarray, rasterio, scipy, matplotlib and Pillow, plus GDAL for the first remote raster fetch. The beaver screen downloads its own inputs on the first run and caches them in `~/.cache/coa-release-maps/beaver/`: HydroRIVERS v1.0 Europe, ESA WorldCover 2021, Copernicus DEM GLO-30, JRC Global Surface Water 2021, OpenStreetMap dams, weirs and reservoirs (Overpass API) and GBIF *Castor fiber* records (occurrence search API). The fonts, Bebas Neue and Exo 2 (both SIL OFL), download on first run.
 
 ## Sources
 
 - Angulo Lopez, L. (2026a). Synthesis preprint and research agenda for the Greater Côa Valley (hypotheses H1-H3). Zenodo. <https://doi.org/10.5281/zenodo.22997241>
 - Angulo Lopez, L. (2026b). *Movement, Water, Connection: a reproducible Python connectivity workflow and field illustration for the Greater Côa Valley rewilding landscape, Portugal*. Preprint, Zenodo. <https://doi.org/10.5281/zenodo.22979020>
 - Workflow: <https://github.com/coa-connectivity-lab/eco-connectivity-workflow>
+- Macfarlane, W. W. et al. (2017). Modeling the capacity of riverscapes to support beaver dams. *Geomorphology* 277, 72-99.
+- Rewilding Portugal (2025, 2026). The beaver's return, news pages on rewilding-portugal.com.
 
 The full source list is in the poster footer.
 

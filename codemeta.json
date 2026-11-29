@@ -1,12 +1,12 @@
 {
   "@context": "https://w3id.org/codemeta/3.0",
   "@type": "SoftwareSourceCode",
-  "identifier": "https://doi.org/10.5281/zenodo.24013744",
-  "name": "SER 2027 poster: rabbits and wildcats in the Greater Côa Valley",
-  "description": "Code, figures and text for an A0 poster for the 12th SER World Conference on Ecological Restoration (Lisbon, 2027, Lands in Motion). Version 0.2 asks whether the European rabbit, the European wildcat's main prey, can be restored inside the corridors the wildcat already uses in the Greater Côa Valley, Portugal. Three maps: the land connectivity of the species group that includes the wildcat (after Fig. 4 of the workflow preprint, doi:10.5281/zenodo.22979020), and a rabbit habitat screen inside those corridors, with ten priority survey blocks, and the Natura 2000 sites around the study area in Portugal and Spain. Every figure on the poster is computed from the Côa Valley Eco-Connectivity v6 data bundle. These are screening maps, not release sites.",
-  "version": "0.2",
+  "identifier": "https://doi.org/10.5281/zenodo.23638437",
+  "name": "SER 2027 poster: rabbits and wildcats in the Greater Côa Valley, and the beaver",
+  "description": "Code, figures and text for an A0 poster for the 12th SER World Conference on Ecological Restoration (Lisbon, 2027, Lands in Motion). Version 0.2 asks whether the European rabbit, the European wildcat's main prey, can be restored inside the corridors the wildcat already uses in the Greater Côa Valley, Portugal. Version 0.3 replaces map 3 with a stream-reach screen for the European beaver (after the Beaver Restoration Assessment Tool), to show how the same open data could feed a model for its return from Spain along the dammed Douro. Three maps in v0.2: the land connectivity of the species group that includes the wildcat (after Fig. 4 of the workflow preprint, doi:10.5281/zenodo.22979020), and a rabbit habitat screen inside those corridors, with ten priority survey blocks, and the Natura 2000 sites around the study area in Portugal and Spain. Every figure on the poster is computed from the Côa Valley Eco-Connectivity v6 data bundle. These are screening maps, not release sites.",
+  "version": "0.3",
   "dateCreated": "2026-10-25",
-  "dateModified": "2026-11-06",
+  "dateModified": "2026-11-29",
   "codeRepository": "https://github.com/coa-connectivity-lab/ser2027",
   "issueTracker": "https://github.com/coa-connectivity-lab/ser2027/issues",
   "readme": "https://github.com/coa-connectivity-lab/ser2027/blob/main/README.md",
@@ -50,7 +50,12 @@
     "Côa Valley",
     "Portugal",
     "SER 2027",
-    "poster"
+    "poster",
+    "European beaver",
+    "Castor fiber",
+    "beaver dam analogues",
+    "river restoration",
+    "dams"
   ],
   "author": [
     {
@@ -86,6 +91,10 @@
     "https://www.data.gouv.fr/datasets/coa-valley-eco-connectivity-v6",
     "https://github.com/coa-connectivity-lab/eco-connectivity-workflow",
     "https://github.com/coa-connectivity-lab/Solo-field-illustrator-project-for-Rewilding-Portugal",
-    "https://ser2027.org/call-for-proposals/"
+    "https://ser2027.org/call-for-proposals/",
+    "https://data.hydrosheds.org/file/HydroRIVERS/HydroRIVERS_v10_eu_shp.zip",
+    "https://registry.opendata.aws/copernicus-dem/",
+    "https://global-surface-water.appspot.com/",
+    "https://rewilding-portugal.com/news/more-than-500-years-later-the-beaver-is-back-in-portugal/"
   ]
 }

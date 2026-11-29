@@ -1,4 +1,4 @@
-"""SER 2027 poster, v0.2: rabbits and wildcats in the Greater Côa Valley.
+"""SER 2027 poster, v0.3: rabbits and wildcats in the Greater Côa Valley, and the beaver.
 
 One A0 portrait poster for the 12th SER World Conference on Ecological
 Restoration (Lisbon, 2027), theme "Lands in Motion". Version 0.2 narrows v0.1
@@ -12,7 +12,10 @@ Map 1 redraws the workflow preprint's Fig. 4 (land connectivity for wolf,
 wildcat and red deer) from the same raster. Map 2 is the rabbit screen of the
 screening code in the source repository (SOURCE below):
 research/rewilding-dynamics/scripts/release_candidates.py. Map 3 sets the study
-area among the Natura 2000 sites around it (EEA, end-2024). Every number on the
+area among the Natura 2000 sites around it (EEA, end-2024). In v0.3, map 3 is
+the beaver reach screen of scripts/beaver_reaches.py: how the same open data
+could feed a model for the European beaver, which returned to Portugal from
+Spain along the Douro canyons in 2025. Every number on the
 poster is computed here from the v6 data bundle through that code. Nothing is
 typed in by hand except dates and figures taken from published sources, which
 are cited.
@@ -31,19 +34,21 @@ from matplotlib.lines import Line2D
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Patch
 from matplotlib.textpath import TextToPath
 from rasterio.features import geometry_mask
-from shapely.geometry import box
+from shapely.geometry import Point, box
 
 # Source repository (Solo-field-illustrator-project-for-Rewilding-Portugal), screening code and bundle paths
 SOURCE = Path("/home/linda/Documents/myData/Solo-field-illustrator-project-for-Rewilding-Portugal/research/"
               "rewilding-dynamics/scripts")
 sys.path.insert(0, str(SOURCE))
 import release_candidates as rc  # noqa: E402  (computes the layers on import; draws nothing)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import beaver_reaches as bv  # noqa: E402  (the v0.3 beaver reach screen; draws nothing)
 
 ROOT = Path(__file__).resolve().parent.parent
 NE = Path("/home/linda/Documents/myData/data-management/data/raw/colab/ne_10m_admin_0_countries.geojson")
 OUT = ROOT / "poster"
 OUT.mkdir(exist_ok=True)
-VERSION = "v0.2"
+VERSION = "v0.3"
 
 FIG_W, FIG_H = 33.11, 46.81  # A0 portrait, inches; every position below is a fraction, so another size is one edit
 PT_W, PT_H = FIG_W * 72, FIG_H * 72
@@ -299,7 +304,7 @@ XM, WM = [0.03, 0.515], 0.455  # two map panels across the page
 s = rc.study.to_crs(rc.PLOT_CRS)
 bx0, by0, bx1, by1 = s.total_bounds
 PAD = 2500
-map_w = 0.238                  # each map; its legend sits beside it, in the rest of the panel
+map_w = 0.222                  # each map; its legend sits beside it, in the rest of the panel
 map_h_pt = map_w * PT_W * (by1 - by0 + 2 * PAD) / (bx1 - bx0 + 2 * PAD)
 LEG_X = map_w + 0.01           # legend column, relative to the panel's left edge
 area_plot = gpd.GeoSeries([rc.area], crs=3035).to_crs(rc.PLOT_CRS).iloc[0]
@@ -445,90 +450,164 @@ row_bottom = min(M1.y, M2.y)
 for x in XM:
     panel_box(fig, x, TOP + 0.004, row_bottom, WM, colour=PAPER)
 
-# ---- Natura 2000 around the study area: the location map, with the key figures -------
+# ---- Map 3: the beaver, from screen to model (plan v0.3) ------------------------------
 K_TOP = row_bottom - 0.013
-nat_w = 0.32
-# Overview: Spain and Portugal, with all their Natura 2000 sites (EPSG:3035)
+bx_w = 0.165                     # the beaver map; its legend and the Iberian locator sit beside it
+breg = bv.region
+rx0, ry0, rx1, ry1 = breg.bounds
+bv_h_pt = bx_w * PT_W * (ry1 - ry0) / (rx1 - rx0)
+axb = fig.add_axes([0.03, K_TOP - bv_h_pt / PT_H, bx_w, bv_h_pt / PT_H])
+axb.set_facecolor(PAPER)
+creg = gpd.read_file(NE, columns=["ADMIN"], bbox=bv.REGION_LL).to_crs(rc.PLOT_CRS).clip(breg)
+creg[creg.ADMIN == "Portugal"].plot(ax=axb, color=CREAM, edgecolor="none")
+creg[creg.ADMIN == "Spain"].plot(ax=axb, color="#ebe4d6", edgecolor="none")
+n2k_b = gpd.read_file(N2K, layer="NaturaSite_polygon",
+                      bbox=tuple(gpd.GeoSeries([breg], crs=rc.PLOT_CRS).to_crs(3035).total_bounds)).to_crs(rc.PLOT_CRS)
+n2k_b.clip(breg).plot(ax=axb, color=N2K_GREEN, alpha=0.28, edgecolor="none", zorder=1)
+br = bv.reaches
+free = br[br.net_km_dam_free.notna()]
+free.plot(ax=axb, color=PURPLE, linewidth=13, alpha=0.30, zorder=2)
+RES_COL = "#7fb7c9"
+CAP_COL = {"none": "#cfc6b6", "rare": "#a9c6ea", "occasional": "#6b9fe0", "frequent": BLUE, "pervasive": NAVY}
+CAP_LW = {"none": 0.8, "rare": 1.4, "occasional": 2.2, "frequent": 3.0, "pervasive": 3.6}
+for cls in bv.CLASSES:
+    part = br[br.capacity_class == cls]
+    if len(part):
+        part.plot(ax=axb, color=CAP_COL[cls], linewidth=CAP_LW[cls], zorder=3)
+br[br.reservoir].plot(ax=axb, color=RES_COL, linewidth=6, zorder=3.5)
+br[(br.capacity >= 2) & br.dry].plot(ax=axb, color=SUN, linewidth=2.2, zorder=4)
+rc.study.to_crs(rc.PLOT_CRS).boundary.plot(ax=axb, color=CORAL, linewidth=2.6, zorder=5)
+bv_border = gpd.GeoSeries([portugal.boundary.intersection(spain.boundary)], crs=3035).to_crs(rc.PLOT_CRS).clip(breg)
+bv_border.plot(ax=axb, color=NAVY, linewidth=2.4, linestyle=(0, (6, 2, 1, 2)), zorder=5)
+bv.cells.plot(ax=axb, facecolor="none", edgecolor=CORAL, linewidth=3.5, zorder=7)
+dams = bv.big_dams.drop_duplicates("name")
+axb.scatter(dams.geometry.x, dams.geometry.y, marker="^", s=170, color=NAVY, edgecolor="white", linewidth=1.5,
+            zorder=8)
+for d in dams.itertuples():
+    short = d.name.replace("Barragem de ", "").replace("Salto de ", "").replace("Presa de ", "")
+    axb.text(d.geometry.x + 2500, d.geometry.y, short, fontproperties=BOLD, fontsize=13, color=NAVY, va="center",
+             zorder=9, bbox=dict(boxstyle="round,pad=0.15", facecolor=PAPER, edgecolor="none", alpha=0.85))
+cc = bv.cells.union_all().centroid
+axb.annotate("beaver records,\n2023-2026", (cc.x, cc.y), xytext=(cc.x - 14000, cc.y + 12000), fontproperties=BOLD,
+             fontsize=14, color=CORAL, zorder=9, ha="right", va="bottom", arrowprops=dict(arrowstyle="-", color=CORAL, lw=2),
+             bbox=dict(boxstyle="round,pad=0.2", facecolor=PAPER, edgecolor="none", alpha=0.9))
+sp = gpd.GeoSeries([Point(-6.25, 40.55)], crs=4326).to_crs(rc.PLOT_CRS).iloc[0]
+axb.text(sp.x, sp.y, "SPAIN", fontproperties=BOLD, fontsize=18, color="#5b5146", ha="center")
+pp = gpd.GeoSeries([Point(-7.45, 41.62)], crs=4326).to_crs(rc.PLOT_CRS).iloc[0]
+axb.text(pp.x, pp.y, "PORTUGAL", fontproperties=BOLD, fontsize=18, color=NAVY, ha="left")
+axb.set_xlim(rx0, rx1)
+axb.set_ylim(ry0, ry1)
+axb.set_xticks([])
+axb.set_yticks([])
+for side in axb.spines.values():
+    side.set_visible(False)
+
+# legend and Iberian locator, beside the beaver map
+LX, LW = 0.03 + bx_w + 0.012, 0.125
+leg_items = [Line2D([], [], color=CAP_COL[c], lw=CAP_LW[c] + 1, label=f"Dam capacity: {c}") for c in bv.CLASSES]
+leg_items += [Line2D([], [], color=RES_COL, lw=6, label="Dammed river: reservoir (OpenStreetMap)"),
+              Line2D([], [], color=SUN, lw=3.2, label="Dam-analogue candidate: trees, too little water"),
+              Line2D([], [], color=PURPLE, lw=12, alpha=0.3, label="Reachable from the records without crossing a dam"),
+              Line2D([], [], marker="^", color=NAVY, lw=0, markersize=11, label="Large dam (OpenStreetMap)"),
+              Patch(facecolor="none", edgecolor=CORAL, linewidth=3, label="GBIF beaver records, 5 km cells"),
+              Line2D([], [], color=CORAL, lw=2.6, label="v6 study area"),
+              Patch(facecolor=N2K_GREEN, alpha=0.35, label="Natura 2000")]
+lg = fig.legend(handles=leg_items, loc="upper left", bbox_to_anchor=(LX - 0.004, K_TOP + 0.002), ncol=1,
+                prop=BODY.copy(), frameon=False, labelcolor=NAVY, handlelength=1.8, handleheight=1.1,
+                labelspacing=0.55)
+for t in lg.get_texts():
+    t.set_fontsize(14)
+    t.set_text("\n".join(wrap(t.get_text(), BODY, 14, (LW - 0.03) * PT_W)))
+fig.canvas.draw()
+leg_bottom = fig.transFigure.inverted().transform(lg.get_window_extent().p0)[1]
 IB = box(-9.7, 35.9, 3.5, 43.9)
 ib = gpd.GeoSeries([IB], crs=4326).to_crs(3035).iloc[0]
 ix0, iy0, ix1, iy1 = ib.bounds
-nat_h_pt = nat_w * PT_W * (iy1 - iy0) / (ix1 - ix0)
-axn = fig.add_axes([0.03, K_TOP - nat_h_pt / PT_H, nat_w, nat_h_pt / PT_H])
+loc_h_pt = LW * PT_W * (iy1 - iy0) / (ix1 - ix0)
+loc_top = min(leg_bottom - 0.004, K_TOP - bv_h_pt / PT_H + loc_h_pt / PT_H)
+axn = fig.add_axes([LX, loc_top - loc_h_pt / PT_H, LW, loc_h_pt / PT_H])
 axn.set_facecolor(SKY)
 world = gpd.read_file(NE, columns=["ADMIN"], bbox=IB.bounds).to_crs(3035).clip(ib)
-world[~world.ADMIN.isin(["Portugal", "Spain"])].plot(ax=axn, color="#efece6", edgecolor="#cfc9bf", linewidth=0.6)
-world[world.ADMIN == "Portugal"].plot(ax=axn, color="#e0ddd6", edgecolor="#8d806b", linewidth=1.0)
-world[world.ADMIN == "Spain"].plot(ax=axn, color="#d0ccc4", edgecolor="#8d806b", linewidth=1.0)
+world[~world.ADMIN.isin(["Portugal", "Spain"])].plot(ax=axn, color="#efece6", edgecolor="#cfc9bf", linewidth=0.4)
+world[world.ADMIN.isin(["Portugal", "Spain"])].plot(ax=axn, color="#e0ddd6", edgecolor="#8d806b", linewidth=0.6)
 natura_ib.plot(ax=axn, color=N2K_GREEN, alpha=0.75, edgecolor="none")
-# Two transboundary axes that meet in the study area: proposed, not modelled (the transfrontier study, H-next)
+# Two transboundary axes that meet in the study area: proposed, not modelled
 AXES = {"Sistema Central": [(-7.75, 40.35), (-7.0, 40.25), (-6.55, 40.27), (-5.3, 40.3), (-4.1, 40.75)],
         "Douro canyons": [(-7.15, 41.05), (-6.75, 41.2), (-6.4, 41.35), (-6.05, 41.6)]}
 for name, pts in AXES.items():
     line = gpd.GeoSeries(gpd.points_from_xy(*zip(*pts)), crs=4326).to_crs(3035)
-    xs, ys = line.x.values, line.y.values
-    axn.plot(xs, ys, color=PURPLE, linewidth=6, linestyle=(0, (4, 2)), solid_capstyle="round", zorder=6)
-    axn.add_patch(FancyArrowPatch((xs[-2], ys[-2]), (xs[-1], ys[-1]), arrowstyle="-|>", mutation_scale=34,
-                                  color=PURPLE, lw=0, zorder=6))
-lab = gpd.GeoSeries(gpd.points_from_xy([-5.0, -5.85], [40.05, 41.75]), crs=4326).to_crs(3035)
-axn.text(lab.x[0], lab.y[0], "Sistema Central:\nEstrela, Malcata, Gata, Gredos", fontproperties=BOLD, fontsize=15,
-         color=PURPLE, va="top", ha="center", zorder=7,
-         bbox=dict(boxstyle="round,pad=0.2", facecolor=PAPER, edgecolor="none", alpha=0.85))
-axn.text(lab.x[1], lab.y[1], "Douro canyons:\nCôa, Douro Internacional, Arribes", fontproperties=BOLD, fontsize=15,
-         color=PURPLE, va="bottom", ha="left", zorder=7,
-         bbox=dict(boxstyle="round,pad=0.2", facecolor=PAPER, edgecolor="none", alpha=0.85))
-rc.study.to_crs(3035).boundary.plot(ax=axn, color=CORAL, linewidth=3.5, zorder=5)
-axn.text(ix0 + 0.13 * (ix1 - ix0), iy0 + 0.55 * (iy1 - iy0), "PORTUGAL", fontproperties=BOLD, fontsize=20,
-         color=NAVY, ha="center", rotation=90)
-axn.text(ix0 + 0.66 * (ix1 - ix0), iy0 + 0.52 * (iy1 - iy0), "SPAIN", fontproperties=BOLD, fontsize=24,
-         color="#5b5146", ha="center")
-sx0, sy0 = ix0 + 0.05 * (ix1 - ix0), iy0 + 0.05 * (iy1 - iy0)  # scale bar on this location map only
-axn.plot([sx0, sx0 + 200000], [sy0, sy0], color=NAVY, linewidth=4, solid_capstyle="butt")
-axn.text(sx0 + 100000, sy0 + 15000, "200 km", fontproperties=BODY, fontsize=16, color=NAVY, ha="center")
+    axn.plot(line.x.values, line.y.values, color=PURPLE, linewidth=3, linestyle=(0, (4, 2)), zorder=6)
+gpd.GeoSeries([breg], crs=rc.PLOT_CRS).to_crs(3035).boundary.plot(ax=axn, color=CORAL, linewidth=2, zorder=7)
 axn.set_xlim(ix0, ix1)
 axn.set_ylim(iy0, iy1)
 axn.set_xticks([])
 axn.set_yticks([])
 for side in axn.spines.values():
     side.set_visible(False)
+fig.text(LX, loc_top - loc_h_pt / PT_H - 0.002, "Iberia: map 3 (red box), Natura 2000 (green), the Sistema Central "
+         "and Douro canyons axes (purple, proposed)", fontproperties=BODY, fontsize=12, color="#5b5146", va="top",
+         wrap=False)
+loc_cap = wrap("Iberia: map 3 (red box), Natura 2000, the Sistema Central and Douro canyons axes (purple, proposed).",
+               BODY, 12, LW * PT_W)
+fig.texts[-1].set_text("\n".join(loc_cap))
+loc_bottom = loc_top - loc_h_pt / PT_H - 0.002 - len(loc_cap) * 12 * 1.25 / PT_H
 
-T = Column(fig, 0.03 + nat_w + 0.02, 0.385, K_TOP)
-T.head("Why it matters for Iberian connectivity and rewilding", size=40)
+F3 = bv.FIGURES
+T = Column(fig, LX + LW + 0.015, 0.40, K_TOP)
+fig.text(T.x, T.y, "3", fontproperties=DISPLAY, fontsize=HEAD + 40, color=CORAL, va="top")
+T3 = Column(fig, T.x + width_pt("3", DISPLAY, HEAD + 40) / PT_W + 0.008, T.w - 0.03, T.y - 10 / PT_H)
+T3.head("The beaver: from screen to model", size=40)
+T.y = min(T3.y, T.y - (HEAD + 40) / PT_H)
+T.para(f"Back by itself. The first wild beaver in Portugal in about 500 years was filmed in May 2025 near the mouth "
+       f"of the Tormes (Rewilding Portugal, 2025). GBIF holds {F3['n_records']} records since {F3['first_year']}, in "
+       f"{F3['n_cells']} cells of 5 km, {F3['km_outside_study']:.0f} km beyond the study area, on the Douro canyons axis. "
+       "Rewilding Portugal is restoring three Douro Internacional streams for its return (EOCA vote, 2026); no "
+       "beavers are released.", size=17, spacing=1.28)
 T.items([
-    ("A crossroads of two transboundary axes.", "The Sistema Central (Estrela, Malcata, Gata, Gredos) runs east into "
-                                                "Spain; the Douro canyons (Côa, Douro Internacional, Arribes del "
-                                                "Duero, in the Meseta Ibérica Biosphere Reserve, UNESCO 2015) run "
-                                                "north. Proposed axes, not modelled: the model stops at the border."),
-    ("The links lie between protected sites.", f"Natura 2000 covers {n2k_modelled:.0%} of the modelled study area "
-                                               f"but only {corridor_in_n2k:.0%} of the wildcat's top corridors and "
-                                               f"{cand_in_natura:.0%} of the rabbit candidate area. Restoration on "
-                                               "hunting land between sites is what joins the network (Habitats "
-                                               "Directive, Art. 10)."),
-    ("Stepping stones at the western end of the Sistema Central.", f"{blocks_near} of the five blocks with most "
-                                                                    "corridor current lie within 4 km of Serra da "
-                                                                    "Estrela or Malcata."),
-    ("Prey first, predators follow.", "The rabbit feeds the wildcat (Annex IV, Habitats Directive) and Annex I raptors "
-                                      "such as Bonelli's eagle and the eagle-owl, and it is the prey base of the "
-                                      "Iberian lynx, reintroduced in Portugal's Guadiana valley since 2015."),
-    ("Restoration law.", "National restoration plans under the Nature Restoration Regulation (EU) 2024/1991 are a "
-                         "place for these cross-border links."),
+    ("A reach model, after BRAT", f"(Macfarlane et al., 2017), on {F3['reaches']:,} HydroRIVERS reaches "
+                                  f"({F3['km_total']:,.0f} km), across the border: woody cover within 30 and 100 m "
+                                  "(WorldCover) sets how many dams a reach could hold; slope (Copernicus DEM) and "
+                                  "stream power cap it."),
+    ("Room to settle.", f"{F3['km_holds']:,.0f} km could hold occasional dams or more, {F3['km_holds_study']:,.0f} km "
+                        "of them in the study area."),
+    ("Dams in the way.", f"From the records, {F3['km_dam_free_net']:.0f} km of river can be reached without crossing a "
+                         f"dam, and only {F3['km_front']:.0f} km of it could hold beaver dams: Bemposta, Aldeadávila "
+                         "and Almendra close the stretch. The Douro is a chain of "
+                         f"reservoirs: {F3['km_douro_res']:.0f} of its {F3['km_douro']:.0f} km on map 3 lie behind a "
+                         "dam. The next settlers must go round the dams, over land (B2)."),
+    ("Where dam analogues help.", f"{F3['km_bda']:,.0f} km have trees enough for dams but lie in the driest third by "
+                                  f"mean flow (under {F3['dry_q']:.1f} m³/s): water, not trees, may be the limit (B1). "
+                                  f"{F3['km_bda_conflict']:.0f} km of them have over 25% cropland or built land within "
+                                  "100 m."),
+    ("Between protected sites.", f"Natura 2000 covers {n2k_modelled:.0%} of the modelled study area but only "
+                                 f"{corridor_in_n2k:.0%} of the wildcat's top corridors and {cand_in_natura:.0%} of the "
+                                 f"rabbit candidate area; {blocks_near} of the five strongest blocks lie within 4 km of "
+                                 "Serra da Estrela or Malcata."),
 ], size=17, spacing=1.28)
-T.para("EEA Natura 2000, end-2024, SPA and SCI; Natural Earth.", size=13, colour="#5b5146")
+for h, text in [("B1", "Summer water limits beavers more than trees do."),
+                ("B2", "The Douro dams send recolonisation through tributaries and over land."),
+                ("B3", "Dam analogues raise a reach's capacity within two to three years.")]:
+    fig.text(T.x, T.y, h, fontproperties=DISPLAY, fontsize=26, color=PURPLE, va="top")
+    T.para(text, size=17, x=T.x + 0.022, width=T.w - 0.022)
+T.para("Provisional: BRAT was calibrated in the United States, and mean flow stands in for baseflow. A screen, not "
+       "site choices; every reach needs a visit. GBIF records CC BY-NC 4.0 (iNaturalist), shown only as 5 km cells.",
+       size=13, colour="#5b5146")
 
 stats = [(f"{cand_km2:,.0f}", "km² of rabbit candidate\narea inside the corridors"),
          ("10", "priority survey\nblocks"),
          (f"{rc.hunt_share:.0%}", "of the candidate area\non hunting land"),
          (f"{rc.n_rabbit}", f"GBIF rabbit records,\nin {len(rc.rabbit_cells)} cells of 5 km"),
-         (str(rc.n_wildcat), "GBIF wildcat records\nin the study area"),
-         (f"{spain_share:.0%}", "of the study area in Spain,\nnot yet modelled")]
-gx = 0.03 + nat_w + 0.02 + 0.385 + 0.01
+         (f"{F3['km_holds']:,.0f}", "km of stream that could\nhold beaver dams"),
+         (f"{F3['km_front']:.0f}", "km of it reachable from the\nrecords without crossing a dam")]
+gx = T.x + T.w + 0.012
 gw = 0.97 - gx
 for i, (big, small) in enumerate(stats):
     cx = gx + (i % 2 + 0.5) * gw / 2
     cy = K_TOP - 0.002 - (i // 2) * 0.054
-    fig.text(cx, cy, big, fontproperties=DISPLAY, fontsize=52, color=CORAL, va="top", ha="center")
+    fig.text(cx, cy, big, fontproperties=DISPLAY, fontsize=52, color=CORAL if i < 4 else BLUE, va="top", ha="center")
     fig.text(cx, cy - 56 / PT_H, small, fontproperties=BODY, fontsize=14, color=NAVY, va="top", ha="center",
              linespacing=1.2)
-K_BOTTOM = min(K_TOP - nat_h_pt / PT_H, T.y, K_TOP - 0.002 - 2 * 0.054 - (56 + 2 * 14 * 1.25) / PT_H)
+K_BOTTOM = min(K_TOP - bv_h_pt / PT_H, loc_bottom, T.y, K_TOP - 0.002 - 2 * 0.054 - (56 + 2 * 14 * 1.25) / PT_H)
 panel_box(fig, 0.03, K_TOP + 0.004, K_BOTTOM, 0.94, colour=PAPER)
 
 # ---- Bottom row: method / results / the wildcat / recommendations ----------------
@@ -586,6 +665,8 @@ P3.items([
     ("Camera traps on a 5 km grid", "to test H2."),
     ("The rabbit as a focal species", "in the workflow, then rerun the corridors."),
     ("Extend the model into Spain:", "Campo de Azaba, El Rebollar, Arribes del Duero."),
+    ("The beaver screen, with Rewilding Portugal:", "check it against their monitoring, then test B1-B3 before and "
+                                                    "after the dam analogues, with control reaches (map 3)."),
 ], size=ROW_SIZE)
 P3.kicker("Why the Côa", CORAL, size=19)
 P3.para("The river is free-flowing because a 1995 campaign, \"As gravuras não sabem nadar\", stopped a dam to save its "
@@ -610,7 +691,10 @@ F.para("Angulo Lopez, L. (2026a). Synthesis and research agenda for trophic rewi
        "(2024). Methods in Ecology and Evolution.  Villafuerte, R. and Delibes-Mateos, M. (2019). Oryctolagus "
        "cuniculus. IUCN Red List, e.T41291A45189779.  ESA WorldCover 10 m 2021 v200, CC BY 4.0.  HydroRIVERS v1.0.  "
        "NASA MODIS MCD64A1.  OpenStreetMap contributors (ODbL).  ICNF hunting zones.  DGPC heritage boundaries.  "
-       "Natural Earth.  GBIF.org occurrences, generalised to 5 km.  Resolução do Conselho de Ministros n.º 14/1996.  "
+       "Natural Earth.  GBIF.org occurrences, generalised to 5 km (Castor fiber: iNaturalist, CC BY-NC 4.0).  "
+       "Macfarlane, W. W. et al. (2017). Geomorphology 277, 72-99.  Rewilding Portugal (2025, 2026), news, "
+       "rewilding-portugal.com.  HydroRIVERS v1.0 Europe (Lehner and Grill, 2013).  Copernicus DEM GLO-30 (ESA).  "
+       "JRC Global Surface Water 2021 (Pekel et al., 2016).  OpenStreetMap dams, weirs and reservoirs (ODbL).  Resolução do Conselho de Ministros n.º 14/1996.  "
        "Maps: EPSG:3763; every figure is computed in scripts/poster.py from the v6 bundle.  Code written with AI "
        "assistance (Claude, Anthropic) from the author's method and direction, and reviewed by the author.  "
        "Linda Angulo Lopez, 2026, poster " + VERSION + ". Text and maps CC BY 4.0; "
