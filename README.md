@@ -63,7 +63,7 @@ The badge at the top is the concept DOI, <https://doi.org/10.5281/zenodo.2363843
 
 ## Review
 
-Version 0.1 was reviewed by Vance Russell ([VRConservation](https://github.com/VRConservation)) in [pull request #2](https://github.com/coa-connectivity-lab/ser2027/pull/2); the review notes are in `notes-vr.md`, and version 0.2 follows them.
+Version 0.1 was reviewed in [pull request #2](https://github.com/coa-connectivity-lab/ser2027/pull/2); the review notes are in `notes-vr.md`, and version 0.2 follows them.
 
 ## Licence
 
