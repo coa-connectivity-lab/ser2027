@@ -478,7 +478,7 @@ br[br.reservoir].plot(ax=axb, color=RES_COL, linewidth=6, zorder=3.5)
 br[(br.capacity >= 2) & br.dry].plot(ax=axb, color=SUN, linewidth=2.2, zorder=4)
 rc.study.to_crs(rc.PLOT_CRS).boundary.plot(ax=axb, color=CORAL, linewidth=2.6, zorder=5)
 bv_border = gpd.GeoSeries([portugal.boundary.intersection(spain.boundary)], crs=3035).to_crs(rc.PLOT_CRS).clip(breg)
-bv_border.plot(ax=axb, color=NAVY, linewidth=2.4, linestyle=(0, (6, 2, 1, 2)), zorder=5)
+bv_border.plot(ax=axb, color="#8d806b", linewidth=1.6, linestyle=(0, (6, 2, 1, 2)), zorder=1.5)
 bv.cells.plot(ax=axb, facecolor="none", edgecolor=CORAL, linewidth=3.5, zorder=7)
 dams = bv.big_dams.drop_duplicates("name")
 axb.scatter(dams.geometry.x, dams.geometry.y, marker="^", s=170, color=NAVY, edgecolor="white", linewidth=1.5,
@@ -511,6 +511,7 @@ leg_items += [Line2D([], [], color=RES_COL, lw=6, label="Dammed river: reservoir
               Line2D([], [], marker="^", color=NAVY, lw=0, markersize=11, label="Large dam (OpenStreetMap)"),
               Patch(facecolor="none", edgecolor=CORAL, linewidth=3, label="GBIF beaver records, 5 km cells"),
               Line2D([], [], color=CORAL, lw=2.6, label="v6 study area"),
+              Line2D([], [], color="#8d806b", lw=1.6, ls=(0, (6, 2, 1, 2)), label="Portugal-Spain border"),
               Patch(facecolor=N2K_GREEN, alpha=0.35, label="Natura 2000")]
 lg = fig.legend(handles=leg_items, loc="upper left", bbox_to_anchor=(LX - 0.004, K_TOP + 0.002), ncol=1,
                 prop=BODY.copy(), frameon=False, labelcolor=NAVY, handlelength=1.8, handleheight=1.1,
