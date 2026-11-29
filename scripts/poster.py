@@ -1,4 +1,4 @@
-"""SER 2027 poster, v0.3: rabbits and wildcats in the Greater Côa Valley, and the beaver.
+"""SER 2027 poster, v0.3: Who comes back to the Côa? Rabbits, wildcats and beavers.
 
 One A0 portrait poster for the 12th SER World Conference on Ecological
 Restoration (Lisbon, 2027), theme "Lands in Motion". Version 0.2 narrows v0.1
@@ -236,10 +236,10 @@ hdr.set_yticks([])
 for side in hdr.spines.values():
     side.set_visible(False)
 rc.band(fig, HEAD_Y - 0.006, 0.006, [CORAL, PURPLE, BLUE, SUN])
-TITLE = "Rabbits and wildcats in the Greater Côa Valley".upper()
+TITLE = "Who comes back to the Côa?".upper()
 t_size = fit_size(TITLE, DISPLAY, 150, 0.94 * PT_W)
 fig.text(0.03, 0.987, TITLE, fontproperties=DISPLAY, fontsize=t_size, color=CREAM, va="top")
-fig.text(0.03, 0.944, "An open connectivity screen for trophic rewilding in northern Portugal",
+fig.text(0.03, 0.944, "Rabbits, wildcats and beavers: an open connectivity screen for rewilding in northern Portugal",
          fontproperties=BODY, fontsize=40, color=CREAM, va="top")
 fig.text(0.03, 0.930, "Linda Angulo Lopez  ·  Rewilding Portugal  ·  ORCID 0009-0009-5689-7148",
          fontproperties=BOLD, fontsize=30, color=SUN, va="top")

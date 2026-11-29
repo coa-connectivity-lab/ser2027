@@ -2,7 +2,7 @@
   "@context": "https://w3id.org/codemeta/3.0",
   "@type": "SoftwareSourceCode",
   "identifier": "https://doi.org/10.5281/zenodo.23638437",
-  "name": "SER 2027 poster: rabbits and wildcats in the Greater Côa Valley, and the beaver",
+  "name": "SER 2027 poster: Who comes back to the Côa? Rabbits, wildcats and beavers: an open connectivity screen for rewilding in northern Portugal",
   "description": "Code, figures and text for an A0 poster for the 12th SER World Conference on Ecological Restoration (Lisbon, 2027, Lands in Motion). Version 0.2 asks whether the European rabbit, the European wildcat's main prey, can be restored inside the corridors the wildcat already uses in the Greater Côa Valley, Portugal. Version 0.3 replaces map 3 with a stream-reach screen for the European beaver (after the Beaver Restoration Assessment Tool), to show how the same open data could feed a model for its return from Spain along the dammed Douro. Three maps in v0.2: the land connectivity of the species group that includes the wildcat (after Fig. 4 of the workflow preprint, doi:10.5281/zenodo.22979020), and a rabbit habitat screen inside those corridors, with ten priority survey blocks, and the Natura 2000 sites around the study area in Portugal and Spain. Every figure on the poster is computed from the Côa Valley Eco-Connectivity v6 data bundle. These are screening maps, not release sites.",
   "version": "0.3",
   "dateCreated": "2026-10-25",
