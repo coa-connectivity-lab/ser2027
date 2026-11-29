@@ -9,15 +9,21 @@ authors:
     orcid: "https://orcid.org/0009-0009-5689-7148"
 date-released: 2026-11-29
 version: "0.3"
-doi: 10.5281/zenodo.23638437
-url: "https://doi.org/10.5281/zenodo.23638437"
+doi: 10.5281/zenodo.24651379
+url: "https://doi.org/10.5281/zenodo.24651379"
 identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24651379
+    description: "Version 0.3 (this version)"
+  - type: doi
+    value: 10.5281/zenodo.24651378
+    description: "Concept DOI from v0.3 on; resolves to the latest"
   - type: doi
     value: 10.5281/zenodo.24013744
     description: "Version 0.2"
   - type: doi
     value: 10.5281/zenodo.23638437
-    description: "Concept DOI, all versions; resolves to the latest"
+    description: "Concept DOI of v0.1 and v0.2 (earlier record)"
   - type: doi
     value: 10.5281/zenodo.23638438
     description: "Version 0.1"

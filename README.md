@@ -2,7 +2,7 @@
 
 *Rabbits, wildcats and beavers: an open connectivity screen for rewilding in northern Portugal*
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23638437.svg)](https://doi.org/10.5281/zenodo.23638437)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24651378.svg)](https://doi.org/10.5281/zenodo.24651378)
 
 A poster for the 12th SER World Conference on Ecological Restoration (Lisbon, 30 August to 3 September 2027), thematic series "Lands in Motion". Version 0.2 asked one question: can the European rabbit, the European wildcat's main prey, be restored inside the corridors the wildcat already uses in the Greater Côa Valley, Portugal? Version 0.3 keeps that question and replaces map 3 with a stream-reach screen for the European beaver, to show how the same open data could feed a model for the beaver's return from Spain.
 
@@ -64,9 +64,15 @@ The full source list is in the poster footer.
 
 ## Cite
 
+Angulo Lopez, L. (2026). *Who comes back to the Côa? Rabbits, wildcats and beavers: an open connectivity screen for rewilding in northern Portugal* (Version v0.3) [Poster]. 12th SER World Conference on Ecological Restoration, Lisbon. Zenodo. <https://doi.org/10.5281/zenodo.24651379>
+
+The badge at the top is the concept DOI of the v0.3 record, <https://doi.org/10.5281/zenodo.24651378>: it resolves to the latest version from v0.3 on.
+
+Earlier versions are in a separate Zenodo record, which v0.3 links to ("is new version of"):
+
 Version 0.2 (title then: *Rabbits and wildcats in the Greater Côa Valley*): Angulo Lopez, L. (2026). *Rabbits and wildcats in the Greater Côa Valley: an open connectivity screen for trophic rewilding in northern Portugal* (Version v0.2) [Poster]. 12th SER World Conference on Ecological Restoration, Lisbon. Zenodo. <https://doi.org/10.5281/zenodo.24013744>
 
-The badge at the top is the concept DOI, <https://doi.org/10.5281/zenodo.23638437>: it always resolves to the latest version. Version 0.1 is <https://doi.org/10.5281/zenodo.23638438>.
+Version 0.1 is <https://doi.org/10.5281/zenodo.23638438>. The concept DOI of those two, <https://doi.org/10.5281/zenodo.23638437>, resolves to v0.2.
 
 ## Review
 
