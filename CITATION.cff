@@ -7,14 +7,14 @@ authors:
     given-names: Linda
     affiliation: Rewilding Portugal
     orcid: "https://orcid.org/0009-0009-5689-7148"
-date-released: 2026-11-06
-version: "0.2"
-doi: 10.5281/zenodo.24013744
-url: "https://doi.org/10.5281/zenodo.24013744"
+date-released: 2026-11-29
+version: "0.3"
+doi: 10.5281/zenodo.23638437
+url: "https://doi.org/10.5281/zenodo.23638437"
 identifiers:
   - type: doi
     value: 10.5281/zenodo.24013744
-    description: "Version 0.2 (this version)"
+    description: "Version 0.2"
   - type: doi
     value: 10.5281/zenodo.23638437
     description: "Concept DOI, all versions; resolves to the latest"
@@ -35,6 +35,8 @@ keywords:
   - Natura 2000
   - World Heritage
   - Côa Valley
+  - European beaver
+  - beaver dam analogues
 references:
   - type: article
     title: "Rabbits, wildcats, pond turtles and a river that stayed: a synthesis and research agenda for trophic and hydrological rewilding in the Greater Côa Valley, Portugal"
